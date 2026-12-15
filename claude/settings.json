@@ -47,7 +47,7 @@
       "Bash(wget * | sh)"
     ]
   },
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -113,7 +113,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreCompact\",\"additionalContext\":\"POST-COMPACTION REMINDER: Respond in English. Lint and protection hooks are active. Agents: frontend, backend, database, architect, devops, security. Skills: /review, /ship, /refactor, /test, /security, /debug.\"}}'",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreCompact\",\"additionalContext\":\"POST-COMPACTION REMINDER: Respond in English. Lint and protection hooks are active. Agents: frontend, backend, database, architect, devops, security. Skills: /review, /refactor, /test, /security, /debug.\"}}'",
             "timeout": 5
           },
           {
@@ -151,14 +151,31 @@
     ]
   },
   "enabledPlugins": {
-    "remember@claude-plugins-official": true
+    "remember@claude-plugins-official": true,
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
   },
   "modelSettings": {
     "claude-opus-5": {
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     },
     "claude-sonnet-5-5": {
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
+    }
+  },
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": true,
+        "sendNames": true
+      }
     }
   },
   "tui": "fullscreen",
