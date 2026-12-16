@@ -15,7 +15,7 @@
     {
       "keys": "ctrl+k ctrl+s",
       "action": "run-skill",
-      "args": "ship",
+      "args": "preship",
       "context": "input"
     },
     {

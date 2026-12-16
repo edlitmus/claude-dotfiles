@@ -42,7 +42,7 @@ RULES=$(awk -v target="$TARGET_LINES" -v limit="$LIMIT_LINES" '
 [ -z "$RULES" ] && exit 0
 
 # Build the reinforcement context: the reminder, then the rules themselves
-CONTEXT="REINFORCEMENT (prompt #${COUNT}): Respond in English. The 3-file rule is active. Agent auto-triggers are active. Skills: /review /review-deep /ship /refactor /test /tdd /security /debug /handoff /compact /perf /dispatch /explore /contextualize /brainstorm /boot /agent-memory /task-tracking.
+CONTEXT="REINFORCEMENT (prompt #${COUNT}): Respond in English. The 3-file rule is active. Agent auto-triggers are active. Skills: /review /review-deep /preship /refactor /test /tdd /security /debug /handoff /compact /perf /dispatch /explore /contextualize /brainstorm /boot /agent-memory /task-tracking.
 
 Rules in effect, from ${CLAUDE_MD}:
 

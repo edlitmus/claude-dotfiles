@@ -17,7 +17,7 @@ persisted across sessions and machines.
 │  │   Hooks      │  │   Skills    │  │      Agents          │ │
 │  │             │  │             │  │                      │ │
 │  │ SessionStart│  │ /review     │  │ frontend  backend    │ │
-│  │ PostToolUse │  │ /ship       │  │ database  architect  │ │
+│  │ PostToolUse │  │ /preship    │  │ database  architect  │ │
 │  │ PreToolUse  │  │ /refactor   │  │ devops    security   │ │
 │  │ PreCompact  │  │ /test       │  │ fadex-ctx data-anlst │ │
 │  │ Stop        │  │ /debug      │  │                      │ │

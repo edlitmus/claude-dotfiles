@@ -1,5 +1,5 @@
 ---
-name: ship
+name: preship
 description: Prepares the code for deployment — runs lint and tests, validates the build, and creates a commit/PR if everything passes.
 argument-hint: "[optional commit message]"
 user-invocable: true

@@ -233,7 +233,7 @@ Use agents to delegate tasks with specialized context:
 |---------|-------------|
 | `/review` | Structured code review with formal verdict (PASS/FAIL/NEEDS DISCUSSION) |
 | `/review-deep` | Parallel review with 4 agents (code, security, test, consequences) |
-| `/ship` | Full pipeline: lint → test → build → commit |
+| `/preship` | Full pipeline: lint → test → build → commit |
 | `/refactor` | Analysis and refactoring with plan before execution |
 | `/test` | Generate tests or run existing suite |
 | `/tdd` | Test-driven development: RED → GREEN → REFACTOR |
@@ -254,7 +254,7 @@ Use agents to delegate tasks with specialized context:
 
 ```
 /review src/api/
-/ship "feat: add user authentication"
+/preship "feat: add user authentication"
 /debug "500 error on /api/users endpoint"
 /handoff
 /boot
@@ -387,7 +387,7 @@ export GITHUB_TOKEN='ghp_your_token_here'
 |----------|--------|
 | `Ctrl+K, Ctrl+R` | /review |
 | `Ctrl+K, Ctrl+T` | /test |
-| `Ctrl+K, Ctrl+S` | /ship |
+| `Ctrl+K, Ctrl+S` | /preship |
 | `Ctrl+K, Ctrl+D` | /debug |
 
 ---
@@ -426,7 +426,7 @@ dotfiles/
 │   ├── skills/
 │   │   ├── review/                     ← /review
 │   │   ├── review-deep/                ← /review-deep
-│   │   ├── ship/                       ← /ship
+│   │   ├── preship/                    ← /preship
 │   │   ├── refactor/                   ← /refactor
 │   │   ├── test/                       ← /test
 │   │   ├── tdd/                        ← /tdd

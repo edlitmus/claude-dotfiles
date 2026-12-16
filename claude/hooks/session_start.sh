@@ -4,7 +4,7 @@
 
 CONTEXT="Active hooks: automatic lint, sensitive-file protection, bash security, secret scanner."
 CONTEXT="$CONTEXT Agents: frontend, backend, database, architect, devops, security."
-CONTEXT="$CONTEXT Skills: /review, /ship, /refactor, /test, /security, /debug, /handoff, /compact, /perf."
+CONTEXT="$CONTEXT Skills: /review, /preship, /refactor, /test, /security, /debug, /handoff, /compact, /perf."
 CONTEXT="$CONTEXT Always respond in English."
 
 # --- Stack detection ---
