@@ -62,6 +62,53 @@ link_dir() {
     [ "$count" -gt 0 ] || [ -d "$source_dir" ]
 }
 
+# The physical path of a path whose end may no longer exist: the part that
+# exists is resolved with `pwd -P`, the rest kept as written. A stale link's
+# target is gone, yet it still has to be compared with DOTFILES_DIR, and on
+# a host where /home is a link (FreeBSD: /home -> /usr/home) the two can
+# spell the same directory differently.
+physical_path() {
+    local path="$1"
+    local rest=""
+    while [ ! -d "$path" ] && [ "$path" != "/" ]; do
+        rest="/$(basename "$path")$rest"
+        path="$(dirname "$path")"
+    done
+    echo "$(cd "$path" && pwd -P)$rest"
+}
+
+# link_dir only adds links, so a file renamed or removed in this repo left
+# its old link behind, pointing at nothing. Removes the links under $1 that
+# point into this repo and no longer resolve, then any folder that held one
+# and is now empty. A link pointing anywhere else is not this installer's
+# and is left alone, broken or not.
+prune_stale_links() {
+    local dir="$1"
+    [ -d "$dir" ] || return 0
+    local dotfiles_real
+    dotfiles_real="$(cd "$DOTFILES_DIR" && pwd -P)"
+    local link target parent
+    while IFS= read -r link; do
+        [ -e "$link" ] && continue
+        target="$(readlink "$link")"
+        case "$target" in
+            /*) ;;
+            *) target="$(dirname "$link")/$target" ;;
+        esac
+        case "$(physical_path "$target")" in
+            "$dotfiles_real"/*) ;;
+            *) continue ;;
+        esac
+        rm -f "$link"
+        echo "  [-]  ${link#"$CLAUDE_DIR"/} (stale link removed)"
+        ACTIONS+=("Removed stale link: ${link#"$CLAUDE_DIR"/}")
+        parent="$(dirname "$link")"
+        while [ "$parent" != "$dir" ] && rmdir "$parent" 2>/dev/null; do
+            parent="$(dirname "$parent")"
+        done
+    done < <(find "$dir" -type l)
+}
+
 # --- 1. Create directories ---
 echo "📁 Creating directories..."
 mkdir -p "$HOOKS_DIR" "$AGENTS_DIR" "$SKILLS_DIR" "$RULES_DIR"
@@ -95,6 +142,12 @@ echo ""
 # --- 6. Rules ---
 echo "📏 Installing rules..."
 link_dir "$DOTFILES_DIR/claude/rules" "$RULES_DIR" "rules"
+echo ""
+
+echo "🧹 Removing stale links..."
+for dir in "$HOOKS_DIR" "$AGENTS_DIR" "$SKILLS_DIR" "$RULES_DIR"; do
+    prune_stale_links "$dir"
+done
 echo ""
 
 # --- 7. Shell extras ---
